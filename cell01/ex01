@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piscine Web</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            font-size: 60px;
+            margin-bottom: 40px;
+        }
+        img {
+            max-width: 80%;
+            height: auto;
+        }
+        figcaption {
+            margin-top: 10px;
+            font-style: italic;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Piscine Web</h1>
+
+    <figure>
+        <img src="https://i.pinimg.com/736x/1c/05/3f/1c053faf44f970ad1a21c05fe7b2f547.jpg" alt="Example Image">
+        <figcaption>Figure IV.1: Ex01</figcaption>
+    </figure>
+
+</body>
+</html>
