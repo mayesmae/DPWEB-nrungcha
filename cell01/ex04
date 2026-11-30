@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basics</title>
+    <style>
+        body {
+            background-color: pink; /* พื้นหลังสีชมพู */
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        /* หัวข้อใหญ่สีขาว อยู่ตรงกลาง */
+        h1 {
+            color: white;
+            font-size: 60px;
+            margin-top: 50px;
+        }
+
+        /* ส่วนเก็บภาพร้านค้า */
+        .shop-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap; /* ให้ย่อเมื่อจอเล็ก */
+        }
+
+        .shop {
+            text-align: center;
+        }
+
+        /* รูปภาพร้านค้า */
+        .shop img {
+            width: 300px;
+            height: auto;
+            border-radius: 10px
