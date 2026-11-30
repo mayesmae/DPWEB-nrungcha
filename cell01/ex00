@@ -1,9 +1,11 @@
-#!/bin/bash
-
-if [ $# -eq 0 ]; then
-    echo "No arguments supplied"
-else
-    for arg in "$@"; do
-        mkdir "ex$arg"
-    done
-fi
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello World Page</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+</body>
+</html>
