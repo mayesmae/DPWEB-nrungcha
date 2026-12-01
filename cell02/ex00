@@ -26,7 +26,7 @@ td {
 }
 
 .box-left {
-    background-color: #a3c1ad; /* สีตัวอย่าง สามารถเปลี่ยนตาม Cell 1-5 ของคุณได้ */
+    background-color: #9600dc; /* สีตัวอย่าง สามารถเปลี่ยนตาม Cell 1-5 ของคุณได้ */
 }
 
 .box-right {
