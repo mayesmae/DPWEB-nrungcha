@@ -1,0 +1,114 @@
+/* รีเซ็ตค่าพื้นฐาน */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f6f9;
+    display: flex;
+    justify-content: center;
+    padding-top: 60px;
+}
+
+/* แถบเมนูหลักสไตล์รถไฟ SNCF */
+.navbar {
+    background: linear-gradient(90deg, #1b1464 0%, #8e1b52 100%);
+    width: 90%;
+    max-width: 700px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 25px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.logo {
+    color: #ffffff;
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    font-size: 0.85rem;
+    background-color: #e2001a;
+    padding: 3px 8px;
+    border-radius: 6px;
+    margin-left: 6px;
+    vertical-align: middle;
+}
+
+.menu {
+    list-style: none;
+    display: flex;
+}
+
+.dropdown {
+    position: relative;
+}
+
+/* ปุ่มกดหลัก */
+.dropbtn {
+    display: block;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 20px 18px;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.dropdown:hover .dropbtn {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* กล่องเมนูย่อย (ซ่อนไว้เป็นค่าเริ่มต้น) */
+.dropdown-content {
+    list-style: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: #ffffff;
+    min-width: 230px;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+    
+    /* เอฟเฟกต์เปิด-ปิดด้วย CSS ล้วน */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.25s ease;
+}
+
+/* แสดงเมนูย่อยเมื่อนำเมาส์ไปชี้ (Hover) */
+.dropdown:hover .dropdown-content {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-content li a {
+    display: block;
+    color: #2c3e50;
+    padding: 13px 18px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background-color 0.2s ease, padding-left 0.2s ease;
+}
+
+.dropdown-content li:last-child a {
+    border-bottom: none;
+}
+
+/* ลูกเล่นเปลี่ยนสีตามไส้แซนด์วิชเมื่อชี้แต่ละรายการ */
+.dropdown-content li a:hover {
+    background-color: #fff3cd; /* สีชีส/ขนมปัง */
+    color: #8e1b52;
+    padding-left: 24px;
+    font-weight: 600;
+}
