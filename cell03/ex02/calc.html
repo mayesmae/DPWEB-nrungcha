@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>It's over 9000 - Calculator</title>
+  <link rel="stylesheet" href="calc.css">
+</head>
+<body>
+  <main class="calc-wrapper">
+    <h1>Calculator</h1>
+    <form id="calcForm" class="calc-form">
+      <div class="input-group">
+        <label for="leftOperand">Left operand</label>
+        <input type="text" id="leftOperand" name="leftOperand" autocomplete="off">
+      </div>
+
+      <div class="input-group">
+        <label for="operator">Operator</label>
+        <select id="operator" name="operator">
+          <option value="+">+</option>
+          <option value="-">-</option>
+          <option value="*">*</option>
+          <option value="/">/</option>
+          <option value="%">%</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label for="rightOperand">Right operand</label>
+        <input type="text" id="rightOperand" name="rightOperand" autocomplete="off">
+      </div>
+
+      <input type="submit" value="Try me!" class="btn-submit">
+    </form>
+  </main>
+
+  <script src="calc.js"></script>
+</body>
+</html>
