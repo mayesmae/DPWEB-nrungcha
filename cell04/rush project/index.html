@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MUDWAI & HAPPY | IMSE KMITL</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      font-weight: 600;
+      text-transform: uppercase;
+      background-color: #060818;
+      background-image: 
+        radial-gradient(2px 2px at 18% 22%, #fff, transparent),
+        radial-gradient(2px 2px at 82% 18%, #38bdf8, transparent),
+        radial-gradient(1.5px 1.5px at 28% 72%, #e879f9, transparent),
+        linear-gradient(rgba(139, 92, 246, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139, 92, 246, 0.06) 1px, transparent 1px),
+        radial-gradient(circle at 20% 10%, rgba(56, 189, 248, 0.2), transparent 45%),
+        radial-gradient(circle at 80% 90%, rgba(232, 121, 249, 0.22), transparent 50%),
+        linear-gradient(180deg, #060818 0%, #120e30 50%, #1c123d 100%);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px, 100% 100%, 100% 100%, 100% 100%;
+      color: #f8fafc;
+      margin: 0;
+      text-align: center;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    nav {
+      padding: 14px 20px;
+      background: rgba(6, 8, 24, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(167, 139, 250, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-inner {
+      max-width: 660px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* กรอบ IMSE KMITL แบบเรียบๆ กดไม่ได้ */
+    .nav-logo {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      padding: 5px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .nav-logo span { color: #38bdf8; }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: 0.3s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .nav-links a.p2-link:hover {
+      color: #e879f9;
+      background: rgba(232, 121, 249, 0.12);
+    }
+
+    header {
+      padding: 50px 20px 15px;
+      animation: fadeDown 0.8s ease-out forwards;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid #38bdf8;
+      color: #38bdf8;
+      font-size: 12px;
+      padding: 5px 16px;
+      border-radius: 50px;
+      letter-spacing: 2.5px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 36px;
+      font-weight: 800;
+      margin: 0 0 10px;
+      letter-spacing: 3px;
+      text-shadow: 0 4px 24px rgba(192, 132, 252, 0.45);
+    }
+
+    header p {
+      color: #94a3b8;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      margin: 0;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      gap: 45px;
+      flex-wrap: wrap;
+      padding: 40px 20px 60px;
+      flex: 1;
+    }
+
+    .card {
+      --theme: #38bdf8;
+      width: 285px;
+      background-color: rgba(17, 15, 41, 0.88);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      border-bottom: 4px solid var(--theme);
+      border-radius: 20px;
+      padding: 14px;
+      cursor: pointer;
+      transition: 0.35s ease;
+      opacity: 0;
+      animation: fadeUp 0.8s ease-out 0.2s forwards;
+    }
+
+    .card.p2 {
+      --theme: #e879f9;
+      animation-delay: 0.4s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      border-color: var(--theme);
+      box-shadow: 0 15px 35px rgba(167, 139, 250, 0.3);
+    }
+
+    .img-frame {
+      width: 100%;
+      height: 265px;
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .tag {
+      position: absolute;
+      top: 10px;
+      background: rgba(6, 8, 24, 0.85);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: 1px;
+      z-index: 2;
+    }
+
+    .tag.left { left: 10px; border-left: 3px solid var(--theme); }
+    .tag.right { right: 10px; color: var(--theme); }
+
+    .profile-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      transition: transform 0.4s ease;
+    }
+
+    .profile-img.center { object-position: center; }
+    .card:hover .profile-img { transform: scale(1.06); }
+
+    .card-body {
+      padding: 16px 6px 6px;
+      text-align: left;
+    }
+
+    .nickname {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--theme);
+      letter-spacing: 2px;
+      margin: 0 0 4px;
+    }
+
+    .card h2 {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.4;
+      text-transform: capitalize;
+      margin: 0 0 12px;
+    }
+
+    .stat-bar {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-fill {
+      height: 100%;
+      width: 85%;
+      background: var(--theme);
+      border-radius: 10px;
+      transition: width 0.4s ease;
+    }
+
+    .card:hover .stat-fill { width: 100%; }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid rgba(167, 139, 250, 0.2);
+      padding-top: 12px;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .view-btn { color: #f8fafc; font-weight: 700; }
+    .card:hover .view-btn { color: var(--theme); }
+
+    footer {
+      padding: 18px;
+      font-size: 11px;
+      color: #64748b;
+      letter-spacing: 1.5px;
+      border-top: 1px solid rgba(167, 139, 250, 0.15);
+      background: rgba(6, 8, 24, 0.5);
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-logo">IMSE <span>KMITL</span></div>
+      <div class="nav-links">
+        <a href="index.html" class="active">HOME</a>
+        <a href="mudwai.html">MUDWAI</a>
+        <a href="happy.html" class="p2-link">HAPPY</a>
+      </div>
+    </div>
+  </nav>
+
+  <header>
+    <div class="badge">IMSE • KMITL</div>
+    <h1>IMSE Students Profile</h1>
+    <p>King Mongkut's Institute of Technology Ladkrabang</p>
+  </header>
+
+  <div class="container">
+    <!-- Player 1 -->
+    <div class="card" onclick="location.href='mudwai.html'">
+      <div class="img-frame">
+        <span class="tag left">PLAYER 1</span>
+        <span class="tag right">LV.9001</span>
+        <img class="profile-img" src="https://i.joylada.net/28746559/profile-image/ccc5f304-11d8-454d-9bb5-a8d680b0c83b.jpg" alt="Mudwai">
+      </div>
+      <div class="card-body">
+        <p class="nickname">Mudwai</p>
+        <h2>Nathanon<br>Rungchao</h2>
+        <div class="stat-bar"><div class="stat-fill"></div></div>
+        <div class="card-footer">
+          <span>IMSE • KMITL</span>
+          <span class="view-btn">SELECT &rarr;</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Player 2 -->
+    <div class="card p2" onclick="location.href='happy.html'">
+      <div class="img-frame">
+        <span class="tag left">PLAYER 2</span>
+        <span class="tag right">LV. 99</span>
+        <img class="profile-img center" src="https://i.pinimg.com/1200x/39/8c/d6/398cd6e871279b9f408160547e6115ba.jpg" alt="Happy">
+      </div>
+      <div class="card-body">
+        <p class="nickname">Happy</p>
+        <h2>Nontapat<br>Makanan</h2>
+        <div class="stat-bar"><div class="stat-fill"></div></div>
+        <div class="card-footer">
+          <span>IMSE • KMITL</span>
+          <span class="view-btn">SELECT &rarr;</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 IMSE STUDENTS PROFILE • KMITL
+  </footer>
+
+</body>
+</html>
