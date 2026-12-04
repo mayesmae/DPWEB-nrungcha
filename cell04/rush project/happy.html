@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HAPPY | IMSE PROFILE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #060818;
+      background-image: 
+        radial-gradient(2px 2px at 18% 22%, #fff, transparent),
+        radial-gradient(2px 2px at 82% 18%, #e879f9, transparent),
+        radial-gradient(1.5px 1.5px at 28% 72%, #38bdf8, transparent),
+        linear-gradient(rgba(139, 92, 246, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139, 92, 246, 0.06) 1px, transparent 1px),
+        radial-gradient(circle at 80% 15%, rgba(232, 121, 249, 0.22), transparent 45%),
+        radial-gradient(circle at 20% 85%, rgba(56, 189, 248, 0.18), transparent 50%),
+        linear-gradient(180deg, #060818 0%, #120e30 50%, #1c123d 100%);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px, 100% 100%, 100% 100%, 100% 100%;
+      color: #f8fafc;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* แถบ Navbar เหมือนหน้าหลัก */
+    nav {
+      padding: 14px 20px;
+      background: rgba(6, 8, 24, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(167, 139, 250, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .nav-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-logo {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      padding: 5px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(232, 121, 249, 0.4);
+      background: rgba(232, 121, 249, 0.08);
+    }
+
+    .nav-logo span { color: #e879f9; }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .nav-links a.active {
+      color: #e879f9;
+      background: rgba(232, 121, 249, 0.15);
+    }
+
+    /* เนื้อหาหลัก */
+    main {
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 20px;
+      flex: 1;
+    }
+
+    .profile {
+      text-align: center;
+      margin-bottom: 35px;
+      animation: fadeUp 0.7s ease-out forwards;
+    }
+
+    .player-badge {
+      display: inline-block;
+      background: rgba(232, 121, 249, 0.15);
+      border: 1px solid #e879f9;
+      color: #e879f9;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 50px;
+      letter-spacing: 2px;
+      margin-bottom: 18px;
+    }
+
+    .profile img {
+      display: block;
+      width: 165px;
+      height: 165px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center;
+      border: 4px solid #e879f9;
+      box-shadow: 0 0 25px rgba(232, 121, 249, 0.45);
+      margin: 0 auto 18px;
+      transition: 0.35s ease;
+    }
+
+    .profile img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 35px rgba(232, 121, 249, 0.75);
+    }
+
+    .profile h1 {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 0 0 8px;
+      letter-spacing: 1px;
+    }
+
+    .profile p {
+      color: #cbd5e1;
+      font-size: 14px;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* กล่องข้อมูลสไตล์การ์ดหน้าหลัก */
+    .box {
+      background-color: rgba(17, 15, 41, 0.88);
+      border: 1px solid rgba(167, 139, 250, 0.3);
+      border-left: 4px solid #e879f9;
+      border-radius: 18px;
+      padding: 25px 30px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      animation: fadeUp 0.8s ease-out forwards;
+    }
+
+    .box h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #e879f9;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin: 0 0 16px;
+      text-align: center;
+    }
+
+    ul {
+      list-style-type: "⚡ ";
+      color: #e2e8f0;
+      padding-left: 20px;
+      margin: 0;
+      line-height: 1.9;
+      font-size: 14px;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .contact-item i {
+      font-size: 18px;
+      width: 22px;
+      text-align: center;
+      transition: 0.3s ease;
+    }
+
+    .contact-item i.fa-envelope { color: #f87171; }
+    .contact-item i.fa-instagram { color: #e879f9; }
+    .contact-item i.fa-line { color: #4ade80; }
+
+    .contact-item a {
+      color: #f8fafc;
+      text-decoration: none;
+      transition: 0.3s ease;
+    }
+
+    .contact-item a:hover {
+      color: #e879f9;
+    }
+
+    /* ปุ่มเปลี่ยนหน้าด้านล่าง */
+    .bottom-links {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 30px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .bottom-links a {
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      transition: 0.3s ease;
+    }
+
+    .back {
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    .back:hover {
+      color: #fff;
+      border-color: #e879f9;
+      background: rgba(232, 121, 249, 0.12);
+    }
+
+    .next {
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .next:hover {
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+      background: rgba(56, 189, 248, 0.18);
+    }
+
+    footer {
+      padding: 18px;
+      font-size: 11px;
+      color: #64748b;
+      letter-spacing: 1.5px;
+      text-align: center;
+      text-transform: uppercase;
+      border-top: 1px solid rgba(167, 139, 250, 0.15);
+      background: rgba(6, 8, 24, 0.5);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-logo">IMSE <span>KMITL</span></div>
+      <div class="nav-links">
+        <a href="index.html">HOME</a>
+        <a href="mudwai.html">MUDWAI</a>
+        <a href="happy.html" class="active">HAPPY</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Section 1: Profile -->
+    <section class="profile">
+      <div class="player-badge">PLAYER 2 • LV. 99</div>
+      <img src="https://i.pinimg.com/1200x/39/8c/d6/398cd6e871279b9f408160547e6115ba.jpg" alt="Happy">
+      <h1>Nontapat Makanan (Happy)</h1>
+      <p>🎓 1st Year Student (ID: 69160053)<br>
+      Institute of Music Science and Engineering (IMSE), KMITL<br>
+      Major: Music and Multimedia Engineering</p>
+    </section>
+
+    <!-- Section 2: Projects & Activities -->
+    <section class="box">
+      <h2>Projects &amp; Activities</h2>
+      <ul>
+        <li>Developed interactive student profile web pages using HTML and CSS.</li>
+        <li>Explored sound design, multimedia production, and anime soundtrack arrangement.</li>
+      </ul>
+    </section>
+
+    <!-- Section 3: Contact -->
+    <section class="box">
+      <h2>Contact</h2>
+      <div class="contact-list">
+        <div class="contact-item">
+          <i class="fa-regular fa-envelope"></i>
+          <a href="mailto:69160053@kmitl.ac.th">69160053@kmitl.ac.th</a>
+        </div>
+        <div class="contact-item">
+          <i class="fa-brands fa-instagram"></i>
+          <a href="https://www.instagram.com/h4ppyismyt0ne?utm_source=ig_web_button_share_sheet&hvrq=ZDNlZDc0MzIxNw==" target="_blank">@h4ppyismyt0ne</a>
+        </div>
+        <div class="contact-item">
+          <i class="fa-brands fa-line"></i>
+          <a href="https://line.me/ti/p/~0803173218" target="_blank">0803173218</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Links -->
+    <div class="bottom-links">
+      <a href="index.html" class="back">&larr; Back to Main Page</a>
+      <a href="mudwai.html" class="next">See Mudwai's Profile &rarr;</a>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 IMSE STUDENTS PROFILE • KMITL
+  </footer>
+
+</body>
+</html>
